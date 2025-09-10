@@ -34,8 +34,8 @@ st.markdown('<div class="main-title">🏏 IPL Data Analysis Dashboard (2008 - 20
 # ----------------------
 @st.cache_data
 def load_data():
-    matches = pd.read_csv("matches.csv")
-    deliveries = pd.read_csv("deliveries.csv")
+    matches = pd.read_csv("data/matches.csv")
+    deliveries = pd.read_csv("data/deliveries.csv")
     return matches, deliveries
 
 matches, deliveries = load_data()
@@ -92,11 +92,14 @@ elif menu == "Matches & Wins":
 
         # Bar Chart (all teams)
         fig, ax = plt.subplots(figsize=(8,5))
-        sns.barplot(x=matches_won.index, y=matches_won.values, palette="Oranges_r", ax=ax)
+        # sns.barplot(x=matches_won.index, y=matches_won.values, palette="Oranges_r", ax=ax) --   old version
+        sns.barplot(x=matches_won.index, y=matches_won.values, hue=matches_won.index, 
+            palette="Oranges_r", ax=ax, legend=False) #new version
         ax.set_title("Matches Won by Teams")
         ax.set_xlabel("Teams")          
         ax.set_ylabel("Matches Won")
-        ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+        # ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")  -- old version
+        plt.xticks(rotation=45, ha="right") # new version
         st.pyplot(fig)
         
         # Pie Chart (only Top 10)
@@ -111,11 +114,14 @@ elif menu == "Matches & Wins":
 
         # Bar Chart (all teams)
         fig, ax = plt.subplots(figsize=(8,5))
-        sns.barplot(x=win_percentage.index, y=win_percentage.values, palette="Blues_r", ax=ax)
+        # sns.barplot(x=win_percentage.index, y=win_percentage.values, palette="Blues_r", ax=ax) -- old version
+        sns.barplot(x=win_percentage.index, y=win_percentage.values, hue=win_percentage.index,
+            palette="Blues_r", ax=ax, legend=False) # new version
         ax.set_title("Win Percentage of Teams")
         ax.set_xlabel("Teams")           
         ax.set_ylabel("Win Percentage")
-        ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
+        # ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right") -- old version  
+        plt.xticks(rotation=45, ha="right") # new version
         st.pyplot(fig)
 
         # Pie Chart (only Top 10)
@@ -163,7 +169,9 @@ elif menu == "Top Batsmen (Runs)":
 
     with col1:
         fig, ax = plt.subplots(figsize=(8,6))
-        sns.barplot(x=top_10.index, y=top_10.values, palette="crest", ax=ax)
+        # sns.barplot(x=top_10.index, y=top_10.values, palette="crest", ax=ax) -- old version
+        sns.barplot(x=top_10.index, y=top_10.values, hue=top_10.index,
+            palette="crest", ax=ax, legend=False) # new version
         ax.set_title("Top 10 Run Scorers")
         ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
         ax.set_xlabel("Batters")     
